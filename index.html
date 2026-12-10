@@ -136,7 +136,7 @@ footer a { color: var(--accent); }
   <p id="live" class="muted" role="status" aria-live="polite"></p>
   <main id="app"></main>
   <footer>
-    <p>문항은 생성형 AI로 만들고 검증했지만 오류가 있을 수 있습니다. <a href="https://github.com/mzmcd6vp8y-byte/civil-exam-practice/issues">오류 제보</a> · <a href="https://github.com/mzmcd6vp8y-byte/civil-exam-practice/blob/main/PROMPTS.md">만든 과정(프롬프트)</a></p>
+    <p>문항은 생성형 AI로 만들고 검증했지만 오류가 있을 수 있습니다. <a href="https://github.com/mzmcd6vp8y-byte/civil-exam-practice/issues">오류 제보</a>(GitHub 계정 필요) · <a href="https://github.com/mzmcd6vp8y-byte/civil-exam-practice/blob/main/PROMPTS.md">만든 과정(프롬프트)</a></p>
   </footer>
 </div>
 
@@ -382,6 +382,7 @@ footer a { color: var(--accent); }
   function renderHome() {
     var d = load();
     app.appendChild(h('h2', { tabindex: '-1' }, '무엇을 할까요?'));
+    app.appendChild(h('p', { class: 'muted' }, '생성형 AI로 만든 토목기사 필기 연습기입니다. 개념형 36문항과 숫자가 바뀌는 계산형 12유형을 풀면, 틀린 보기마다 어떤 실수인지 알려 줍니다.'));
     var ip = d.examInProgress;
     if (ip) {
       var done = ip.ans.filter(function (a) { return a != null; }).length;
