@@ -12,7 +12,7 @@
       pick: r => ({ w: pick(r, [6, 8, 10, 12, 15, 18, 20, 24]), L: pick(r, [4, 5, 6, 7, 8, 9, 10, 12]) }),
       calc: ({ w, L }) => ({
         answer: w * L * L / 8,
-        wrong: [[w * L * L / 4, '집중하중 공식(PL/4)과 혼동'], [w * L * L / 2, '캔틸레버 공식(wL²/2)과 혼동'], [w * L / 8, 'L 제곱 누락']],
+        wrong: [[w * L * L / 4, '전체하중 wL을 중앙 집중하중으로 보고 PL/4 적용'], [w * L * L / 2, '캔틸레버 공식(wL²/2)과 혼동'], [w * L / 8, 'L 제곱 누락']],
       }),
       text: ({ w, L }, v) => ({
         q: `경간 ${L} m인 단순보 전 구간에 등분포하중 ${w} kN/m가 작용한다. 최대 휨모멘트는?`,
@@ -96,7 +96,7 @@
         return {
           answer: Q(C, A, Math.sqrt(2 * g * h)),
           wrong: [[Q(1, A, Math.sqrt(2 * g * h)), 'C 누락(Q = A√(2gh))'], [Q(C, A, Math.sqrt(g * h)), '2 누락(√(gh))'],
-            [Q(C, 4 * A, Math.sqrt(2 * g * h)), '면적 A = πd²(÷4 누락)'], [Q(C, A, 2 * g * h), '√ 누락(C·A·2gh)']],
+            [Q(C, 4 * A, Math.sqrt(2 * g * h)), '면적 A = πd²(÷4 누락)'], [Q(C, A, 2 * g * h), 'v = √(2gh)에서 √ 누락']],
         };
       },
       text: ({ d, h, C }, v) => {
@@ -153,7 +153,7 @@
         const S = (lgv, den) => Cc * H / den * lgv * 100;
         return {
           answer: S(lg((s0 + ds) / s0), 1 + e0),
-          wrong: [[S(Math.log((s0 + ds) / s0), 1 + e0), '상용로그 대신 자연로그(ln) 사용'], [S(lg((s0 + ds) / s0), e0), '분모 1+e0 대신 e0'], [S(lg((s0 + ds) / s0), 1 + e0) / 2, '층 두께 H 대신 배수거리 H/2 사용']],
+          wrong: [[S(Math.log((s0 + ds) / s0), 1 + e0), '상용로그 대신 자연로그(ln) 사용'], [S(lg((s0 + ds) / s0), e0), '분모 1+e0 대신 e0'], [S(lg((s0 + ds) / s0), 1 + e0) / 2, '층 두께 H 대신 배수거리 H/2(압밀시간 식과 혼동)']],
         };
       },
       text: ({ H, Cc, e0, s0, ds }, v) => ({
